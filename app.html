@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Trader Joe’s Snack Are You?</title>
+  <style>
+    body {
+      background-color: #fbf5e6;
+      color: #2b2b2b;
+      font-family: Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 { color: #a4161a; font-family: Georgia, serif; }
+    a { color: #a4161a; }
+    .card {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 24px;
+      background: #fff;
+      border: 2px solid #a4161a;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .progress { color: #777; font-size: 0.9rem; }
+    .answer {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #a4161a;
+      background: #fff;
+      border: 2px solid #a4161a;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .answer:hover, .answer:focus { background: #a4161a; color: #fff; }
+    .emoji { font-size: 3rem; }
+    .restart { margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Which Trader Joe’s Snack Are You?</h1>
+    <div id="quiz"></div>
+  </div>
+
+  <p style="text-align:center;"><a href="scratch.html">Back to my Trader Joe’s page</a></p>
+
+  <script>
+    var snacks = {
+      cups: {
+        name: "Dark Chocolate Peanut Butter Cups",
+        emoji: "🍫",
+        text: "You’re rich, dependable, and always the comfort pick. People are happy when you show up, and nobody ever regrets choosing you."
+      },
+      chips: {
+        name: "Chili & Lime Rolled Corn Tortilla Chips",
+        emoji: "🌶️",
+        text: "You’re bold, adventurous, and the life of the party. You bring the crunch and everyone keeps coming back for more."
+      },
+      swimmers: {
+        name: "Scandinavian Swimmers",
+        emoji: "🐟",
+        text: "You’re playful, sweet, and fun to be around. You make ordinary days feel like an adventure."
+      }
+    };
+
+    var questions = [
+      {
+        q: "What’s your ideal Saturday?",
+        a: [
+          ["Movie night with a blanket", "cups"],
+          ["Taco party with friends", "chips"],
+          ["Road trip with a good playlist", "swimmers"]
+        ]
+      },
+      {
+        q: "How would your friends describe you?",
+        a: [
+          ["Reliable and comforting", "cups"],
+          ["Bold and adventurous", "chips"],
+          ["Playful and fun", "swimmers"]
+        ]
+      },
+      {
+        q: "What’s your favorite kind of weather?",
+        a: [
+          ["Snowy and cozy", "cups"],
+          ["Hot and sunny", "chips"],
+          ["A breezy day at the lake", "swimmers"]
+        ]
+      },
+      {
+        q: "Pick a flavor.",
+        a: [
+          ["Chocolate", "cups"],
+          ["Tangy and zesty", "chips"],
+          ["Sweet and fruity", "swimmers"]
+        ]
+      }
+    ];
+
+    var current = 0;
+    var scores = {};
+    var quiz = document.getElementById("quiz");
+
+    function start() {
+      current = 0;
+      scores = { cups: 0, chips: 0, swimmers: 0 };
+      showQuestion();
+    }
+
+    function showQuestion() {
+      var item = questions[current];
+      quiz.innerHTML = "";
+
+      var progress = document.createElement("p");
+      progress.className = "progress";
+      progress.textContent = "Question " + (current + 1) + " of " + questions.length;
+      quiz.appendChild(progress);
+
+      var heading = document.createElement("h2");
+      heading.textContent = item.q;
+      quiz.appendChild(heading);
+
+      item.a.forEach(function (choice) {
+        var button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = choice[0];
+        button.onclick = function () { choose(choice[1]); };
+        quiz.appendChild(button);
+      });
+    }
+
+    function choose(key) {
+      scores[key] += 1;
+      current += 1;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      var best = "cups";
+      for (var key in scores) {
+        if (scores[key] > scores[best]) { best = key; }
+      }
+      var snack = snacks[best];
+      quiz.innerHTML =
+        '<div class="emoji">' + snack.emoji + '</div>' +
+        '<h2>You’re ' + snack.name + '!</h2>' +
+        '<p>' + snack.text + '</p>' +
+        '<button class="answer restart" id="again">Take the quiz again</button>';
+      document.getElementById("again").onclick = start;
+    }
+
+    start();
+  </script>
+
+</body>
+</html>
