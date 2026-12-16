@@ -1,0 +1,27 @@
+main section {
+  padding: 2rem 0 1rem;
+  scroll-margin-top: 70px;
+}
+main h2 {
+  border-bottom: 2px solid #212529;
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
+}
+main h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.role {
+  font-style: italic;
+}
+.job {
+  margin-bottom: 1.5rem;
+}
+.feature {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  width: 4rem;
+  font-size: 2rem;
+}
